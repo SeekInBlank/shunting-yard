@@ -8,7 +8,7 @@ def transform(expression):
     for token in expression.split():
         if token in ['+', '-', '*', '/', '^']:
             if opstack:
-                if precedence[token] >= precedence[opstack[-1]]:
+                if precedence[token] >> precedence[opstack[-1]]:
                     opstack.append(token)
                 else:
                     queue.append(token)
@@ -19,6 +19,7 @@ def transform(expression):
                 oustack.append(token)
             else:
                 queue.append(token)
+            
             while opstack:
                 oustack.append(opstack.pop())
             while not opstack and queue:
