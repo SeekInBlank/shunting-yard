@@ -7,14 +7,28 @@ def transform(expression):
     tokens = expression.split()
     for token in expression.split():
         if token in ['+', '-', '*', '/', '^']:
-            opstack.append(token)
+            if opstack:
+                if precedence[token] >= precedence[opstack[-1]]:
+                    opstack.append(token)
+                else:
+                    queue.append(token)
+            elif not opstack:
+                opstack.append(token)
         elif token == tokens[-1]:
-            oustack.append(token)
+            if not queue:
+                oustack.append(token)
+            else:
+                queue.append(token)
             while opstack:
                 oustack.append(opstack.pop())
+            while not opstack and queue:
+                oustack.append(queue.pop())
         else:
-            oustack.append(token)
-        print(oustack, ", ", opstack)
+            if not queue:
+                oustack.append(token)
+            else:
+                queue.append(token)
+        print(oustack, ", ", opstack, ", ", queue)
     return " ".join(oustack)
 infix = input("Enter infix notation: ")
 print(transform(infix))
