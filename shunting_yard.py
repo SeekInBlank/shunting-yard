@@ -19,7 +19,7 @@ def transform(expression):
         elif token == '(':
             opstack.append(token)
         elif token == ')':
-            while opstack[-1] == '(':
+            while opstack[-1] != '(':
                 oustack.append(opstack.pop())
             opstack.pop()
         
