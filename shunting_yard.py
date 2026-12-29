@@ -22,5 +22,6 @@ def transform(expression):
             oustack.append(token)
         print(oustack, ", ", opstack)
     return " ".join(oustack)
-infix = input("Enter infix notation: ")
-print(transform(infix))
+if __name__ == "__main__":
+    infix = input("Enter infix notation: ")
+    transformed_output = print(transform(infix))

@@ -20,6 +20,10 @@ def interpret(expression):
             elif token == '^':
                 stack.append(pow(a,b))
         print(stack)
-    return stack.pop()
-postfix_expression = input("Enter postfix: ")
-print("Result: ", interpret(postfix_expression))
+    if stack:
+        return stack.pop()
+    elif not stack:
+        print("No input")
+if __name__ == "__main__":
+    postfix_expression = input("Enter postfix: ")
+    print("Result: ", interpret(postfix_expression))
