@@ -1,7 +1,6 @@
 #Making the infix-to-postfix converter
 oustack = []
 opstack = []
-queue = []
 precedence = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
 def transform(expression):
     tokens = expression.split()
@@ -11,25 +10,17 @@ def transform(expression):
                 if precedence[token] >> precedence[opstack[-1]]:
                     opstack.append(token)
                 else:
-                    queue.append(token)
+                    oustack.append(opstack.pop())
+                    opstack.append(token)
             elif not opstack:
                 opstack.append(token)
         elif token == tokens[-1]:
-            if not queue:
                 oustack.append(token)
-            else:
-                queue.append(token)
-            
-            while opstack:
-                oustack.append(opstack.pop())
-            while not opstack and queue:
-                oustack.append(queue.pop())
+                while opstack:
+                    oustack.append(opstack.pop())
         else:
-            if not queue:
-                oustack.append(token)
-            else:
-                queue.append(token)
-        print(oustack, ", ", opstack, ", ", queue)
+            oustack.append(token)
+        print(oustack, ", ", opstack)
     return " ".join(oustack)
 infix = input("Enter infix notation: ")
 print(transform(infix))
