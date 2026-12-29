@@ -8,8 +8,8 @@ def transform(expression):
         print("TOken: ", token)
         if token in ['+', '-', '*', '/', '^']:
             if opstack:
-                if precedence[token] < precedence[opstack[-1]]:
-                    while precedence[token] < precedence[opstack[-1]]:
+                if precedence[token] <= precedence[opstack[-1]]:
+                    while opstack:
                         oustack.append(opstack.pop())
                     opstack.append(token)
                 else:
