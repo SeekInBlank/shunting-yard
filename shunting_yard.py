@@ -9,9 +9,12 @@ def transform(expression):
         if token in ['+', '-', '*', '/', '^']:
             if opstack:
                 if precedence[token] <= precedence[opstack[-1]]:
-                    while opstack and opstack[-1] != '(':
-                        oustack.append(opstack.pop())
-                    opstack.append(token)
+                    if token == '^' and opstack[-1] == '^':
+                        opstack.append(token)
+                    else:
+                        while opstack and opstack[-1] != '(':
+                            oustack.append(opstack.pop())
+                        opstack.append(token)
                 else:
                     opstack.append(token)
             elif not opstack:
