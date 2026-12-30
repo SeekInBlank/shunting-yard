@@ -1,0 +1,1 @@
+#Goal tag tokens and allow parenthese multiplication and such
