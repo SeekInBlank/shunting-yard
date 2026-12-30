@@ -12,7 +12,7 @@ def transform(expression):
                     if token == '^' and opstack[-1] == '^':
                         opstack.append(token)
                     else:
-                        while opstack and opstack[-1] != '(':
+                        while opstack and precedence[token] <= precedence[opstack[-1]]:
                             oustack.append(opstack.pop())
                         opstack.append(token)
                 else:
