@@ -1,8 +1,9 @@
 #Making the infix-to-postfix converter
-oustack = []
-opstack = []
 precedence = {'(': 0, '+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
+
 def transform(expression):
+    oustack = []
+    opstack = []
     tokens = expression.split()
     for token in tokens:
         print("TOken: ", token)
